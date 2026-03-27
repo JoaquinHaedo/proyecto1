@@ -1,0 +1,10 @@
+header {
+    background-color: #3B6F75;
+    padding: 10px;
+}
+p{color: white; font-family: Arial, Helvetica, sans-serif;}
+h1{color: white; font-family: Arial, Helvetica, sans-serif;}
+h2{color: white;}
+body{background-color: black;}
+footer{background-color: orange;font-weight:bolder;}
+li{font-family: Arial, Helvetica, sans-serif;color: white;}
