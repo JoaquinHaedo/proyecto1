@@ -3,8 +3,34 @@ header {
     padding: 10px;
 }
 p{color: white; font-family: Arial, Helvetica, sans-serif;}
-h1{color: white; font-family: Arial, Helvetica, sans-serif;}
+h1{color: orange; font-family: Arial, Helvetica, sans-serif;}
 h2{color: white;}
 body{background-color: black;}
 footer{background-color: orange;font-weight:bolder;}
 li{font-family: Arial, Helvetica, sans-serif;color: white;}
+
+.contenedorPrincipal{
+    max-width: 1000px;
+    margin: 20px auto;
+    background-color: black;
+    padding: 20px;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+nav ul {
+    display: flex;          /* pone los items en fila */
+    align-items: center;    /* los alinea verticalmente */
+    gap: 20px;              /* espacio entre items */
+    list-style: none;       /* saca los puntitos */
+    margin: 0;
+    padding: 10px 20px;
+}
+
+nav a{
+    text-decoration: none; /* saca el subrallado del link*/
+    color: inherit;
+}
