@@ -1,36 +1,690 @@
-header {
-    background-color: #3B6F75;
-    padding: 10px;
-}
-p{color: white; font-family: Arial, Helvetica, sans-serif;}
-h1{color: orange; font-family: Arial, Helvetica, sans-serif;}
-h2{color: white;}
-body{background-color: black;}
-footer{background-color: orange;font-weight:bolder;}
-li{font-family: Arial, Helvetica, sans-serif;color: white;}
+:root{
+  /* Colores y variables (versión clara con pasteles por sección) */
+  --page-bg: #f3fbf9;
+  --text: #0b1a1a;
 
-.contenedorPrincipal{
-    max-width: 1000px;
-    margin: 20px auto;
-    background-color: black;
-    padding: 20px;
+  --btn-orange: #FFB997;
+  --accent-aqua: #2dd4bf;
+  --accent-soft: #9ad3c6;
+  --accent-violet: #C39BD3;
+
+  --nav-footer-bg: #2f4750;
+  --nav-footer-text: #e9f6f4;
+
+  --surface-bg: #ffffff;
+  --surface-text: #0b1a1a;
+
+  --muted: #6b7780;
+
+  /* Pasteles por sección (se mantienen para index/intereses) */
+  --pastel-deporte: #E6F9E9;
+  --pastel-deporte-border: #BFEFD0;
+  --pastel-musica: #F3EAF9;
+  --pastel-musica-border: #E0CFF0;
+  --pastel-lectura: #EAF6FF;
+  --pastel-lectura-border: #CFE9FF;
+
+  --radius:12px;
+  --max-content-width:1100px;
+  --header-height:72px;
+  --header-height-mobile:64px;
+  --footer-height:64px;
+  --footer-height-mobile:56px;
 }
 
-img{
-    max-width: 100%;
-    height: auto;
+/* Reset / base */
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 
-nav ul {
-    display: flex;          /* pone los items en fila */
-    align-items: center;    /* los alinea verticalmente */
-    gap: 20px;              /* espacio entre items */
-    list-style: none;       /* saca los puntitos */
-    margin: 0;
-    padding: 10px 20px;
+/* Page grid: columnas laterales para centrar contenido */
+.page-grid{
+  display:grid;
+  grid-template-columns: 1fr minmax(320px, var(--max-content-width)) 1fr;
+  min-height:100vh;
+  gap:0;
+  align-items:start;
 }
 
+/* Columna central */
+.center-column{
+  padding-top: calc(var(--header-height) + 16px);
+  padding-bottom: 24px;
+  padding-left:24px;
+  padding-right:24px;
+  box-sizing:border-box;
+  min-height:100vh;
+}
+
+/* Header fijo y centrado */
+header{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:90;
+  width: calc(min(var(--max-content-width), 100%) - 48px);
+  max-width:var(--max-content-width);
+  box-sizing:border-box;
+  height:var(--header-height);
+  display:flex;
+  align-items:center;
+  border-radius:12px;
+  padding:12px 16px;
+  background: var(--nav-footer-bg);
+  color: var(--nav-footer-text);
+  border: 1px solid rgba(255,255,255,0.02);
+  box-shadow: none;
+  margin:0;
+}
+
+/* Header interno */
+.header-inner{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Brand */
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+  color:var(--nav-footer-text);
+}
+.brand-text .name{font-weight:800}
+.brand-text .subtitle{font-size:13px;color:rgba(233,246,244,0.85)}
+
+/* Nav */
+nav ul{
+  display:flex;
+  gap:18px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  align-items:center;
+  flex-wrap:wrap;
+}
+nav li{list-style:none}
 nav a{
-    text-decoration: none; /* saca el subrallado del link*/
-    color: inherit;
+  color: var(--nav-footer-text);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  display:inline-block;
+  text-align:center;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: none;
 }
+nav a.active{
+  background: transparent;
+  color: var(--nav-footer-text);
+  border-color: rgba(255,255,255,0.03);
+}
+
+/* Botones: naranja pastel fijo */
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  background:var(--btn-orange);
+  color:#042027;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+  border:0;
+  box-shadow:none;
+  transition:none;
+  box-sizing:border-box;
+}
+.btn:hover,.btn:active,.btn:focus{
+  background:var(--btn-orange);
+  color:#042027;
+  outline:none;
+}
+
+/* Hero layout */
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "text image"
+    "cards image";
+  gap:20px;
+  align-items:start;
+  padding:20px 0;
+}
+.hero-text{grid-area:text}
+.hero img{
+  grid-area:image;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  display:block;
+  background: var(--surface-bg);
+}
+.hero-cards{
+  grid-area:cards;
+  display:grid;
+  gap:16px;
+  margin-top:12px;
+}
+
+/* Card base: mantener estilo global (index/intereses usan esto) */
+.card{
+  background: var(--surface-bg);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  border-left: 4px solid var(--accent-aqua);
+}
+.card h3{margin:0 0 8px 0;color:var(--accent-aqua)}
+.card p{margin:0;color:var(--muted);line-height:1.45}
+
+/* Power Platform accent */
+.power-platform .card{
+  border-left-color: var(--accent-violet);
+}
+.power-platform .card h3{
+  color: var(--accent-violet);
+}
+
+/* Pastel cards and section colors (kept for index/intereses) */
+.card-deporte{
+  background: var(--pastel-deporte);
+  border-left-color: var(--pastel-deporte-border);
+  color: var(--surface-text);
+}
+.card-deporte h3{ color: #2b7a4a; }
+.card-deporte .small.muted{ color: rgba(11,26,26,0.6); }
+
+.card-musica{
+  background: var(--pastel-musica);
+  border-left-color: var(--pastel-musica-border);
+  color: var(--surface-text);
+}
+.card-musica h3{ color: #6b3f9a; }
+.card-musica .small.muted{ color: rgba(11,26,26,0.6); }
+
+.card-lectura{
+  background: var(--pastel-lectura);
+  border-left-color: var(--pastel-lectura-border);
+  color: var(--surface-text);
+}
+.card-lectura h3{ color: #2b5f9a; }
+.card-lectura .small.muted{ color: rgba(11,26,26,0.6); }
+
+/* Secciones detalladas: keep same pastel look for index/intereses */
+#deporte .card{
+  background: var(--pastel-deporte);
+  border-left-color: var(--pastel-deporte-border);
+  color: var(--surface-text);
+}
+#deporte .card h3{ color: #2b7a4a; }
+#deporte .card p{ color: rgba(11,26,26,0.8); }
+
+#musica .card{
+  background: var(--pastel-musica);
+  border-left-color: var(--pastel-musica-border);
+  color: var(--surface-text);
+}
+#musica .card h3{ color: #6b3f9a; }
+#musica .card p{ color: rgba(11,26,26,0.8); }
+
+#lectura .card{
+  background: var(--pastel-lectura);
+  border-left-color: var(--pastel-lectura-border);
+  color: var(--surface-text);
+}
+#lectura .card h3{ color: #2b5f9a; }
+#lectura .card p{ color: rgba(11,26,26,0.8); }
+
+/* Section grid */
+.section{
+  padding:20px 0;
+  display:grid;
+  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+
+/* Footer */
+footer{
+  position:relative;
+  margin-top:32px;
+  height:auto;
+  line-height:1.6;
+  width: calc(min(var(--max-content-width), 100%) - 48px);
+  max-width:var(--max-content-width);
+  box-sizing:border-box;
+  padding:14px 18px;
+  border-radius:12px;
+  background: var(--nav-footer-bg);
+  color: var(--nav-footer-text);
+  text-align:center;
+  font-weight:600;
+  border: 1px solid rgba(255,255,255,0.02);
+  box-shadow: none;
+  z-index:10;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* Helpers */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* Responsive: ajustes progresivos */
+@media (max-width:1100px){
+  .page-grid{grid-template-columns: 1fr minmax(300px, 900px) 1fr}
+}
+@media (max-width:900px){
+  .page-grid{grid-template-columns: 1fr minmax(280px, 720px) 1fr}
+}
+
+/* Móvil: ocultar subtítulo de la marca y ajustar layout */
+@media (max-width:768px){
+  .page-grid{grid-template-columns: 1fr}
+  .center-column{
+    padding-top: calc(var(--header-height-mobile) + 12px);
+    padding-bottom: 18px;
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  /* Oculta la línea secundaria de la marca en móvil */
+  .brand-text .subtitle{
+    display:none;
+  }
+
+  header{
+    top:0;
+    left:0;
+    transform:none;
+    width:100%;
+    max-width:100%;
+    height:var(--header-height-mobile);
+    padding:10px 12px;
+    border-radius:0;
+    background: var(--nav-footer-bg);
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+  }
+
+  .header-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+  }
+
+  nav ul{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:0;
+    padding:0;
+    width:100%;
+    box-sizing:border-box;
+    justify-content:center;
+    overflow:visible;
+  }
+  nav a{
+    flex: 1 1 auto;
+    min-width:0;
+    white-space:normal;
+    padding:8px 10px;
+    font-size:15px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "text"
+      "image"
+      "cards";
+  }
+
+  footer{
+    width:100%;
+    max-width:100%;
+    border-radius:0;
+    padding:12px;
+    margin-top:24px;
+  }
+
+  /* Ajustes para tarjetas en móvil */
+  .card-deporte,
+  .card-musica,
+  .card-lectura,
+  #deporte .card,
+  #musica .card,
+  #lectura .card{
+    padding:14px;
+  }
+}
+
+/* Accessibility: focus states (sutil) */
+a:focus, button:focus, .btn:focus{
+  outline:3px solid rgba(45,212,191,0.12);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+/* ---------------------------
+   Contact page scoped overrides
+   Scoped under .contact-page to avoid affecting index/intereses
+   Requirements applied:
+   - Different design for contact sections
+   - No animations
+   - No colored bracket/border-left
+   --------------------------- */
+
+/* Base adjustments for contact page cards
+   - Remove colored left border entirely for contact page
+   - Use a clean header band and subtle divider lines
+   - No hover transforms or animations
+*/
+.contact-page .card{
+  background: var(--surface-bg);
+  color: var(--surface-text);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  border-left: 0;               /* remove bracket/left color */
+  position: relative;
+  overflow: visible;
+  padding-top:12px;
+  transition: none;             /* no animations */
+  transform: none;              /* ensure no transform on hover */
+}
+
+/* Remove any hover elevation on contact page */
+.contact-page .card:hover{
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  transform: none;
+}
+
+/* Card header band: subtle neutral background across contact page */
+.contact-page .card .card-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 0;
+  margin-bottom:10px;
+  background: transparent; /* keep neutral; visual separation via divider */
+}
+
+/* Small circular marker (neutral, not a colored bracket) */
+.contact-page .card .marker{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background: rgba(11,26,26,0.06); /* very subtle dot */
+  flex: 0 0 10px;
+}
+
+/* Title styling inside contact page cards */
+.contact-page .card h3{
+  margin:0;
+  font-size:18px;
+  color: var(--surface-text);
+  font-weight:700;
+}
+
+/* Subtle divider line between header and content (neutral, not colored) */
+.contact-page .card .divider{
+  height:1px;
+  background: rgba(11,26,26,0.04);
+  margin:10px 0 12px 0;
+  border-radius:2px;
+}
+
+/* Body text: slightly darker for readability on contact page */
+.contact-page .card p,
+.contact-page .card li{
+  color: rgba(11,26,26,0.85);
+  line-height:1.5;
+}
+
+/* Buttons on contact page: visible but inert; no pointer interactions */
+.contact-page .btn{
+  background: var(--btn-orange);
+  color: #042027;
+  padding:8px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  display:inline-block;
+  border:0;
+  box-shadow:none;
+  cursor: default; /* indicate inert */
+  pointer-events: none; /* ensure no action */
+}
+
+/* If you need a link-styled CTA that is clickable (e.g., mailto), use .link-cta */
+.contact-page .link-cta{
+  display:inline-block;
+  background:transparent;
+  color:var(--accent-aqua);
+  text-decoration:underline;
+  padding:6px 0;
+  border-radius:6px;
+  pointer-events:auto; /* allow normal link behavior */
+}
+
+/* Form inputs: consistent spacing and visible focus, but form is static */
+.contact-page input[type="text"],
+.contact-page input[type="email"],
+.contact-page textarea{
+  font-family:inherit;
+  font-size:15px;
+  color:var(--surface-text);
+  background:#fff;
+  border:1px solid #e6e9eb;
+  border-radius:8px;
+  padding:10px;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:6px;
+  margin-bottom:10px;
+}
+
+/* Submit buttons inert: type="button" recommended in HTML; ensure pointer-events none here */
+.contact-page button[aria-disabled="true"],
+.contact-page button[disabled]{
+  opacity:0.95;
+  pointer-events:none;
+  cursor:default;
+  background: var(--btn-orange);
+  color:#042027;
+  border:0;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+/* Compact layout for contact page lists and small info blocks */
+.contact-page .small-info{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:14px;
+}
+
+/* Tables in contact page: minimal styling */
+.contact-page table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:8px;
+}
+.contact-page table td{
+  padding:8px 6px;
+  border-bottom:1px solid rgba(11,26,26,0.04);
+  color: rgba(11,26,26,0.85);
+}
+
+/* Details/summary default behavior kept; style summary for clarity */
+.contact-page details summary{
+  cursor:default;
+  font-weight:700;
+  color: var(--surface-text);
+}
+.contact-page details p{ margin-top:8px; color:var(--muted) }
+
+/* Responsive tweaks scoped to contact page */
+@media (max-width:768px){
+  .contact-page .card{ padding:14px }
+  .contact-page .card .card-header{ gap:8px }
+  .contact-page .marker{ width:8px; height:8px }
+  .contact-page input[type="text"],
+  .contact-page input[type="email"],
+  .contact-page textarea{ padding:8px; font-size:14px }
+}
+
+/* Focus states for contact page interactive elements (links and inputs only) */
+.contact-page a:focus,
+.contact-page input:focus,
+.contact-page textarea:focus{
+  outline:3px solid rgba(45,212,191,0.12);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* -----------------------------
+   Intereses: sección superior básica
+   Scope: aplicar solo en la página de intereses
+   ----------------------------- */
+
+/* Recomendación de HTML: envolver la sección superior con id="intereses-hero"
+   o añadir class="top-section" al bloque que contiene "Intereses y pasiones".
+   Este CSS cubre ambos selectores para mayor compatibilidad. */
+
+/* Selector principal: solo afecta cuando la página tiene body.intereses-page */
+body.intereses-page #intereses-hero,
+body.intereses-page .top-section,
+.intereses-page #intereses-hero,
+.intereses-page .top-section {
+  /* Apariencia neutra y simple */
+  background: var(--surface-bg);
+  color: var(--surface-text);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  border-left: 0;           /* quitar "corchete" / borde izquierdo coloreado */
+  position: relative;
+  overflow: visible;
+  transition: none;         /* sin animaciones */
+  transform: none;
+}
+
+/* Cabecera interna neutra (sin color fuerte) */
+body.intereses-page #intereses-hero .card-header,
+body.intereses-page .top-section .card-header,
+.intereses-page #intereses-hero .card-header,
+.intereses-page .top-section .card-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:6px 0;
+  margin-bottom:8px;
+  background: transparent;
+}
+
+/* Marcador sutil (no color fuerte) */
+body.intereses-page #intereses-hero .marker,
+body.intereses-page .top-section .marker,
+.intereses-page #intereses-hero .marker,
+.intereses-page .top-section .marker {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background: rgba(11,26,26,0.06);
+  flex: 0 0 10px;
+}
+
+/* Título: legible y sin pill de color llamativo */
+body.intereses-page #intereses-hero h1,
+body.intereses-page .top-section h1,
+.intereses-page #intereses-hero h1,
+.intereses-page .top-section h1 {
+  margin:0;
+  font-size:20px;
+  color: var(--surface-text);
+  font-weight:700;
+}
+
+/* Divider neutro entre header y contenido */
+body.intereses-page #intereses-hero .divider,
+body.intereses-page .top-section .divider,
+.intereses-page #intereses-hero .divider,
+.intereses-page .top-section .divider {
+  height:1px;
+  background: rgba(11,26,26,0.04);
+  margin:10px 0 12px 0;
+  border-radius:2px;
+}
+
+/* Contenido: texto con contraste y sin animaciones ni hover */
+body.intereses-page #intereses-hero p,
+body.intereses-page .top-section p,
+.intereses-page #intereses-hero p,
+.intereses-page .top-section p {
+  color: rgba(11,26,26,0.85);
+  line-height:1.5;
+  margin:0;
+}
+
+/* Asegurar que no haya transform/hover en elementos internos */
+body.intereses-page #intereses-hero .card,
+body.intereses-page .top-section .card,
+.intereses-page #intereses-hero .card,
+.intereses-page .top-section .card {
+  transition: none;
+  transform: none;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+
+/* Formularios o botones dentro de esa sección: inertes y sin pointer effects */
+body.intereses-page #intereses-hero button,
+body.intereses-page .top-section button,
+.intereses-page #intereses-hero button,
+.intereses-page .top-section button {
+  pointer-events: none;
+  cursor: default;
+  background: var(--btn-orange);
+  color: #042027;
+  border: 0;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+/* Responsive: mantener simplicidad en móvil */
+@media (max-width:768px){
+  body.intereses-page #intereses-hero,
+  body.intereses-page .top-section,
+  .intereses-page #intereses-hero,
+  .intereses-page .top-section {
+    padding:14px;
+  }
+  body.intereses-page #intereses-hero .marker,
+  body.intereses-page .top-section .marker {
+    width:8px;
+    height:8px;
+  }
+  body.intereses-page #intereses-hero h1,
+  body.intereses-page .top-section h1 {
+    font-size:18px;
+  }
+}
+

@@ -1,39 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi sitio personal</title>
-    <link rel="stylesheet" href="styles/styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joaquín Haedo — Contacto</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <link rel="stylesheet" href="styles/contact.css" />
 </head>
-<body>
-    <div class="contenedorPrincipal">
-    <header>
-        <nav>
+<body class="contact-page">
+  <div class="page-grid">
+    <div></div>
+
+    <div class="center-column">
+      <header>
+        <div class="header-inner">
+          <div class="brand-text" aria-hidden="false">
+            <div class="name">Joaquín Haedo</div>
+            <div class="subtitle">Estudiante de sistemas · Power Platform</div>
+          </div>
+
+          <nav aria-label="Navegación principal">
             <ul>
-                <li>
-                    <a href="index.html">Inicio</a>
-                </li>
-                <li>
-                    <a href="intereses.html">Intereses</a>
-                </li>
-                <li>
-                    Contacto
-                </li>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="intereses.html">Intereses</a></li>
+              <li><a class="active" href="contacto.html">Contacto</a></li>
             </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>CONTACTO</h1>
-        <h2>
-            Mail:
-            <a href="mailto:jhaedo@uade.edu.ar">jhaedo@uade.edu.ar</a>
-        </h2>
-    </main>
-    <footer>
-        <p style="color: black;">Diseño y desarrollo web 2026.
-            Todos los derechos reservados.</p>
-    </footer>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- Introducción breve -->
+        <section class="section">
+          <div class="card">
+            <h2>Contacto</h2>
+            <p class="muted">
+              Gracias por pasar. Si querés contactarme elegí el canal que prefieras: correo, teléfono o LinkedIn.
+              Esta página es estática; los formularios y botones no ejecutan acciones.
+            </p>
+          </div>
+        </section>
+
+        <!-- Contacto directo (esencial) -->
+        <section class="section">
+          <div class="card" aria-labelledby="contacto-directo">
+            <h3 id="contacto-directo">Contacto directo</h3>
+
+            <p style="margin-top:8px;">
+              <strong>Correo</strong><br />
+              <a href="mailto:jhaedo@uade.edu.ar" style="color:inherit;text-decoration:underline;">jhaedo@uade.edu.ar</a>
+            </p>
+
+            <p style="margin-top:8px;">
+              <strong>Teléfono</strong><br />
+              <a href="tel:+5491123456789" style="color:inherit;text-decoration:underline;">+54 9 11 2345 6789</a>
+            </p>
+
+            <p style="margin-top:8px;">
+              <strong>Redes</strong><br />
+              <a class="btn" href="https://www.linkedin.com/in/joaquin-haedo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn" href="https://github.com/joaquinhaedo" target="_blank" rel="noopener noreferrer" style="margin-left:8px;">GitHub</a>
+            </p>
+
+            <p class="small muted" style="margin-top:10px">Respuesta habitual en 48–72 horas.</p>
+          </div>
+
+          <!-- Formulario reducido y estático -->
+          <div class="card" aria-labelledby="form-title">
+            <h3 id="form-title">Formulario (estático)</h3>
+            <p class="muted">Formulario de contacto reducido. Los botones son inertes y no realizan ninguna acción.</p>
+
+            <form action="#" method="post" novalidate>
+              <label for="nombre" class="small">Tu nombre</label>
+              <input id="nombre" name="nombre" type="text" placeholder="Tu nombre"
+                     style="width:100%;margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #ddd" />
+
+              <label for="email" class="small">Tu correo</label>
+              <input id="email" name="email" type="email" placeholder="tu@correo.com"
+                     style="width:100%;margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #ddd" />
+
+              <label for="mensaje" class="small">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu mensaje aquí"
+                        style="width:100%;margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #ddd"></textarea>
+
+              <p style="margin-top:8px;">
+                <button class="btn" type="button" aria-disabled="true">Enviar</button>
+              </p>
+
+              <p class="small muted" style="margin-top:10px">
+                Nota: este formulario es solo visual. Si preferís enviar un correo real, usá el enlace de correo arriba.
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <!-- Horario y ubicación (breve) -->
+        <section class="section">
+          <div class="card" aria-labelledby="info-title">
+            <h3 id="info-title">Horario y ubicación</h3>
+
+            <p style="margin-top:8px"><strong>Horario</strong><br />Lun–Vie 9:00 — 18:00</p>
+            <p style="margin-top:8px"><strong>Ubicación</strong><br />Buenos Aires, Argentina</p>
+          </div>
+
+          <!-- FAQ mínima -->
+          <div class="card">
+            <h3>Preguntas frecuentes</h3>
+
+            <details style="margin-top:10px">
+              <summary><strong>¿Cuánto demoras en responder?</strong></summary>
+              <p class="muted" style="margin-top:8px">Normalmente 48–72 horas hábiles.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Cierre breve -->
+        <section class="section">
+          <div class="card center">
+            <h3>Listo para empezar</h3>
+            <p class="muted">Elegí el canal que prefieras. Te responderé pronto.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Diseño y desarrollo web 2026 · Todos los derechos reservados
+      </footer>
     </div>
+
+    <div></div>
+  </div>
 </body>
 </html>

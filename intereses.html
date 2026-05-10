@@ -1,38 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi sitio personal</title>
-    <link rel="stylesheet" href="styles/styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joaquín Haedo — Intereses</title>
+  <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body>
-    <div class="contenedorPrincipal">
-    <header>
-        <nav>
+  <div class="page-grid">
+    <div></div>
+
+    <div class="center-column">
+      <header>
+        <div class="header-inner">
+          <div class="brand-text" aria-hidden="false">
+            <div class="name">Joaquín Haedo</div>
+            <div class="subtitle">Estudiante de sistemas · Power Platform</div>
+          </div>
+
+          <nav aria-label="Navegación principal">
             <ul>
-                <li>
-                    <a href="index.html">Inicio</a>
-                </li>
-                <li>
-                    Intereses
-                </li>
-                <li>
-                    <a href="contacto.html">Contacto</a>
-                </li>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a class="active" href="intereses.html">Intereses</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
             </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>MIS INTERESES</h1>
-        <p>Me gusta jugar al futbol con mis hermanos y amigos.</p>
-        <p>Disfruto de pasar tiempo con mi familia y amigos.</p>
-        <p>Sé tocar varios instrumentos, guitarra, flauta traversa, charango, bajo electrico, y varios instrumentos de percusión.</p>
-    </main>
-    <footer>
-        <p style="color: black;">Diseño y desarrollo web 2026.
-            Todos los derechos reservados.</p>
-    </footer>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero / introducción -->
+        <section class="section">
+          <div class="card">
+            <h2>Intereses y pasiones</h2>
+            <p class="muted">
+              Aquí comparto lo que me mueve fuera del aula y del teclado: deporte, música y lectura.
+              Cada interés tiene su historia, lo que aprendí y cómo me ayuda a crecer profesional y personalmente.
+            </p>
+          </div>
+        </section>
+
+        <!-- Resumen en tarjetas (ahora cada tarjeta usa la clase específica de su sección) -->
+        <section class="section">
+          <div class="card card-deporte">
+            <h3>Deporte</h3>
+            <p>Juego al fútbol con mis hermanos y amigos. Me gusta el trabajo en equipo y la competencia sana.</p>
+            <p class="small muted">Trabajo en equipo · Resiliencia · Salud</p>
+            <p style="margin-top:12px;">
+              <a class="btn" href="#deporte">Ver historia</a>
+            </p>
+          </div>
+
+          <div class="card card-musica">
+            <h3>Música</h3>
+            <p>Toco guitarra, flauta traversa, charango, bajo eléctrico y percusión. La música me ayuda a desarrollar creatividad.</p>
+            <p class="small muted">Creatividad · Ritmo · Colaboración</p>
+            <p style="margin-top:12px;">
+              <a class="btn" href="#musica">Ver historia</a>
+            </p>
+          </div>
+
+          <div class="card card-lectura">
+            <h3>Lectura</h3>
+            <p>Me interesa leer sobre tecnología, productividad y desarrollo personal.</p>
+            <p class="small muted">Curiosidad · Aprendizaje continuo</p>
+            <p style="margin-top:12px;">
+              <a class="btn" href="#lectura">Ver historia</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- Desarrollo detallado: Deporte -->
+        <section id="deporte" class="section">
+          <div class="card">
+            <h3>Deporte — más que un juego</h3>
+            <p>
+              El fútbol para mí es una escuela de hábitos: puntualidad, comunicación y responsabilidad.
+              No es solo competir, es aprender a coordinar roles, a aceptar errores y a mejorar día a día.
+            </p>
+
+            <h4 style="margin-top:12px;">Problema que resolvió</h4>
+            <p class="muted">
+              En equipos informales suele faltar organización: partidos cancelados, confusiones de horarios y falta de compromiso.
+            </p>
+
+            <h4 style="margin-top:8px;">Cómo lo abordo</h4>
+            <p>
+              Me encargué de coordinar un pequeño grupo: definimos reglas claras, horarios fijos y rotación de posiciones.
+              Con eso mejoró la asistencia y la calidad del juego.
+            </p>
+
+            <h4 style="margin-top:8px;">Resultado</h4>
+            <p class="muted">
+              Más compromiso, menos ausencias y un ambiente donde todos mejoramos. Aprendí a liderar sin imponer y a priorizar la experiencia colectiva.
+            </p>
+
+            <p style="margin-top:12px;" class="small muted">
+              Habilidades transferibles: liderazgo, trabajo en equipo, gestión del tiempo y resiliencia.
+            </p>
+          </div>
+        </section>
+
+        <!-- Desarrollo detallado: Música -->
+        <section id="musica" class="section">
+          <div class="card">
+            <h3>Música — práctica y creatividad</h3>
+            <p>
+              La música es mi espacio para experimentar. Tocar distintos instrumentos me enseñó a escuchar con atención,
+              a practicar con disciplina y a colaborar en ensambles.
+            </p>
+
+            <h4 style="margin-top:12px;">Problema que resolvió</h4>
+            <p class="muted">
+              En proyectos creativos suele faltar coordinación entre ideas y ejecución; la música me enseñó a traducir intención en práctica.
+            </p>
+
+            <h4 style="margin-top:8px;">Cómo lo abordo</h4>
+            <p>
+              Practico regularmente, grabo pequeñas sesiones y comparto arreglos con amigos. En ensayos priorizo la escucha activa
+              y la retroalimentación constructiva.
+            </p>
+
+            <h4 style="margin-top:8px;">Resultado</h4>
+            <p class="muted">
+              Mejoré mi capacidad para iterar ideas, aceptar críticas y trabajar en equipo creativo. Además, la música es una fuente constante de inspiración para resolver problemas técnicos con pensamiento lateral.
+            </p>
+
+            <p style="margin-top:12px;" class="small muted">
+              Habilidades transferibles: creatividad, paciencia, escucha activa y colaboración.
+            </p>
+          </div>
+        </section>
+
+        <!-- Desarrollo detallado: Lectura -->
+        <section id="lectura" class="section">
+          <div class="card">
+            <h3>Lectura — aprender para aplicar</h3>
+            <p>
+              Leer sobre tecnología, productividad y desarrollo personal me permite conectar teoría y práctica.
+              Cada libro o artículo se convierte en una idea que pruebo en proyectos personales.
+            </p>
+
+            <h4 style="margin-top:12px;">Problema que resolvió</h4>
+            <p class="muted">
+              Sin una fuente constante de aprendizaje, las soluciones tienden a repetirse y a quedarse en lo superficial.
+            </p>
+
+            <h4 style="margin-top:8px;">Cómo lo abordo</h4>
+            <p>
+              Mantengo una lista de lecturas, tomo notas y aplico pequeñas pruebas: un patrón de productividad, una técnica de estudio o una arquitectura simple para una app.
+              Luego evalúo resultados y ajusto.
+            </p>
+
+            <h4 style="margin-top:8px;">Resultado</h4>
+            <p class="muted">
+              Un ciclo de aprendizaje aplicado: menos teoría acumulada, más experimentos concretos. Esto me ayuda a tomar decisiones informadas en proyectos y a compartir aprendizajes con otros.
+            </p>
+
+            <p style="margin-top:12px;" class="small muted">
+              Habilidades transferibles: pensamiento crítico, aprendizaje autodirigido y capacidad de síntesis.
+            </p>
+          </div>
+        </section>
+
+        <!-- Sugerencia de cierre / llamada a la acción -->
+        <section class="section">
+          <div class="card center">
+            <h3>¿Querés saber más?</h3>
+            <p class="muted">Si te interesa alguno de estos temas, puedo preparar un caso práctico, una demo o una lista de recursos para empezar.</p>
+            <p style="margin-top:12px;">
+              <a class="btn" href="contacto.html">Contactame</a>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Diseño y desarrollo web 2026 · Todos los derechos reservados
+      </footer>
     </div>
+
+    <div></div>
+  </div>
 </body>
 </html>

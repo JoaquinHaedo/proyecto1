@@ -1,39 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi sitio personal</title>
-    <link rel="stylesheet" href="styles/styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joaquín Haedo — Inicio</title>
+  <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body>
-    <div class="contenedorPrincipal">
-    <header>
-        <nav>
-            <ul>
-                <li>
-                    Inicio
-                </li>
-                <li>
-                    <a href="intereses.html">Intereses</a>
-                </li>
-                <li>
-                    <a href="contacto.html">Contacto</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>JOAQUIN HAEDO</h1>
-        <p>Me llamo Joaquín Haedo, soy estudiante de sistemas y trabajo con Power Platform.</p>
-        <p>Con esta materia me recibo!</p>
-        <P>A continuación un detalle de las tareas con las que trabajo día a día.</P>
-        <img src="img/mistrabajos.png" alt="Mi infografía">
-    </main>
-    <footer>
-        <p style="color: black;">Diseño y desarrollo web 2026.
-            Todos los derechos reservados.</p>
-    </footer>
+  <div class="page-grid">
+    <div></div> <!-- columna lateral izquierda (vacía) -->
+
+    <div class="center-column">
+      <header>
+  <div class="header-inner">
+    <div class="brand-text" aria-hidden="false">
+      <div class="name">Joaquín Haedo</div>
+      <div class="subtitle">Estudiante de sistemas · Power Platform</div>
     </div>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="intereses.html">Intereses</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+      <main>
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Mi trabajo diario</h1>
+            <p>Soy estudiante de sistemas y trabajo con Power Platform. Me apasiona automatizar procesos y crear soluciones low-code.</p>
+            <p>La imagen a la derecha resume mis tareas y proyectos principales.</p>
+            <a class="btn" href="contacto.html">Contactarme</a>
+          </div>
+
+          <img src="img/mistrabajos.png" alt="Infografía de trabajos">
+
+          <div class="hero-cards">
+            <div class="card">
+              <h3>Resumen</h3>
+              <p>Experiencia en Power Apps y Power Automate, con foco en eficiencia y automatización.</p>
+            </div>
+            <div class="card">
+              <h3>Educación</h3>
+              <p>Estudiante de Sistemas en UADE, con formación en programación y bases de datos.</p>
+            </div>
+            <div class="card">
+              <h3>Objetivos</h3>
+              <p>Aprender Azure y participar en proyectos reales que aporten valor.</p>
+            </div>
+          </div>
+        </section>
+        <section class="section power-platform" aria-labelledby="pp-title">
+  <div class="card" id="pp-card">
+    <h3 id="pp-title">Power Platform — qué es y para qué sirve</h3>
+    <p>
+      Power Platform es un conjunto de herramientas de Microsoft pensado para que personas y equipos
+      creen soluciones digitales sin necesidad de programar desde cero. Permite transformar ideas en
+      aplicaciones, automatizaciones y reportes interactivos de forma rápida y conectada.
+    </p>
+
+    <div class="pp-grid" style="display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+      <div>
+        <strong>Power Apps</strong>
+        <p class="small muted">Crea aplicaciones web y móviles personalizadas para procesos internos y clientes.</p>
+      </div>
+
+      <div>
+        <strong>Power Automate</strong>
+        <p class="small muted">Automatiza tareas repetitivas y flujos entre servicios (notificaciones, aprobaciones, sincronizaciones).</p>
+      </div>
+
+      <div>
+        <strong>Power BI</strong>
+        <p class="small muted">Genera paneles y reportes interactivos para analizar datos y tomar decisiones basadas en información.</p>
+      </div>
+
+      <div>
+        <strong>Power Virtual Agents</strong>
+        <p class="small muted">Construye chatbots para atención y soporte sin escribir código complejo.</p>
+      </div>
+
+      <div>
+        <strong>Dataverse</strong>
+        <p class="small muted">Almacena y modela datos de forma segura para que las apps y automatizaciones trabajen con la misma fuente.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:12px;">
+      <strong>Casos de uso comunes:</strong> formularios de gestión interna, automatización de aprobaciones, paneles de ventas,
+      asistentes virtuales para clientes y prototipos funcionales que luego pueden escalarse.
+    </p>
+
+
+  </div>
+</section>
+
+      </main>
+
+      <footer>
+        Diseño y desarrollo web 2026 · Todos los derechos reservados
+      </footer>
+    </div>
+
+    <div></div> <!-- columna lateral derecha (vacía) -->
+  </div>
 </body>
 </html>
